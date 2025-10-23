@@ -1,0 +1,32 @@
+<div class="container"> 
+  <div class="card shadow mb-4">                    
+    <div class="card-body">  
+      <table class="table table-striped"> 
+        @if(lunettes.length!=0){
+          <tr><th>N°</th> <th>idLunette</th><th>marque</th> <th>modele</th><th>prix</th> </tr> 
+          }
+        @for (lunette of lunettes; track lunette.idLunette ; let index =$index; let nbr=$count;let last = $last) {
+           
+          <tbody> 
+            <tr> 
+                <td>{{ index }}</td> 
+              <td>{{ lunette.idLunette }}</td> 
+              <td>{{ lunette.marque }}</td>
+              <td>{{ lunette.modele }}</td>
+              <td>{{ lunette.prix }}</td>
+              <td><a class="btn btn-danger" (click)="supprimerLunette(lunette)">Supprimer</a></td> 
+              <td><a class="btn btn-success" [routerLink]="['/updateLunette',lunette.idLunette]">Modifier</a></td>  
+            </tr> 
+          </tbody> 
+           @if(last) {
+            <h1>Nombre : {{nbr}}</h1>} 
+          
+        }
+        @empty { 
+            <h1>Aucun lunette trouvé !</h1> 
+        } 
+
+      </table> 
+    </div> 
+  </div> 
+</div>
